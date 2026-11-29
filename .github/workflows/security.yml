@@ -15,6 +15,9 @@ permissions:
 jobs:
   security-gate:
     uses: raas95/security-hub/.github/workflows/security-gate.yml@main
+    with:
+      # Mode ketat: secret yang tidak terverifikasi (mis. token palsu/kadaluarsa) juga menggagalkan gate
+      trufflehog_results: verified,unverified,unknown
     secrets:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
