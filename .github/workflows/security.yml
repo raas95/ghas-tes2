@@ -1,0 +1,20 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Reusable workflow tidak bisa punya permission melebihi caller.
+# pull-requests: write dibutuhkan job notify untuk komentar di PR.
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  security-gate:
+    uses: raas95/security-hub/.github/workflows/security-gate.yml@main
+    secrets:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
