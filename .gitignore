@@ -1,2 +1,4 @@
 # Agent-maintained, bukan source code
 .code-graph.json
+db.js
+server.js
